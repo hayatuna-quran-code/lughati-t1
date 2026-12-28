@@ -143,6 +143,8 @@ app.innerHTML=`<main><button class="back" id="b">Kembali</button><h1>Laporan kel
 <div class="scroll"><table><thead><tr><th>Murid</th>${U.map(u=>`<th>U${u.i}</th>`).join('')}<th>Purata</th><th>Cubaan</th></tr></thead><tbody>${M.map(m=>`<tr><td>${esc(m.nama)}<br><small class="sub">${esc(m.kelas)}</small></td>${U.map(u=>{const p=m[jn][u.i];return `<td class="${p===undefined?'':p<70?'lo':'hi'}">${p??'·'}</td>`}).join('')}<td><b>${pur(m)??'–'}</b></td><td>${m.cuba}</td></tr>`).join('')||'<tr><td colspan="13">Belum ada murid mendaftar.</td></tr>'}</tbody></table></div>
 ${d.salah.length?`<h2>Paling kerap silap (semua kelas)</h2><div class="bars">${d.salah.map(x=>`<div>${isAr(x[0])?ar(x[0]):`<span>${esc(x[0])}</span>`}<i style="width:${x[1]/mx*100}%"></i><b>${x[1]}</b></div>`).join('')}</div>`:''}</main>`;scrollTo(0,0);klik('#b',balik);$('#kl').onclick=e=>{const b=e.target.closest('button');if(b)laporan(d,balik,contoh,b.dataset.k,jn)};$('#jn').onclick=e=>{const b=e.target.closest('button');if(b)laporan(d,balik,contoh,kls,b.dataset.j)}};
 
+// Akaun daripada mod pratonton tiada ID pelayan, jadi murid perlu log masuk semula.
+if(API&&S.murid&&!S.murid.id){S={...S,murid:null,terbaik:{},kalam:{},tonton:{},lemah:{},tunggu:[]};simpan()}
 S.murid?utama():masuk();segerak();
 if(API)fetch(API).then(r=>r.json()).then(j=>{if(j.ok){S.kosa=j.kosa;S.video=j.video||{};S.kelas=j.kelas||[];simpan();campur();if(!S.murid&&$('#nama')&&!$('#nama').value)masuk()}}).catch(()=>{});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
