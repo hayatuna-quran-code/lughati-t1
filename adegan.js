@@ -5,7 +5,7 @@ const J={L:{b:'#fff',k:'#1f5c30',t:'songkok'},L2:{b:'#ffd23f',k:'#24476b',t:'ram
 bapa:{b:'#3b78a8',k:'#2c3e50',t:'kopiah',m:1},ibu:{b:'#b8452f',j:1,t:'tudung',h:'#ffd98a'},datuk:{b:'#e9dcc0',k:'#5b6e5f',t:'kopiah',g:1},guru:{b:'#dfe9f3',k:'#39424e',t:'songkok',d:1},gurup:{b:'#5a4a8a',j:1,t:'tudung',h:'#cfe3d3'},
 imam:{b:'#f7f5ee',j:1,t:'serban',g:'#4a3a2e'},fakir:{b:'#8d7a63',k:'#6b5b4b',t:'rambut',g:'#8b8b8b'},raya:{b:'#ffd23f',k:'#ffd23f',t:'songkok',s:1}};
 // Setiap watak berdiri pada titik (x, 322).
-const orang=([n,x,a='bawah',s=1],i)=>{const o=J[n],dw=/bapa|ibu|guru|gurup|datuk|imam|fakir/.test(n),z=s*(dw?1.16:1),l=o.b;
+const orang=([n,x,a='bawah',s=1,dy=0],i)=>{const o=J[n],dw=/bapa|ibu|guru|gurup|datuk|imam|fakir/.test(n),z=s*(dw?1.16:1),l=o.b;
 const kaki=o.j?P('M-30 0Q-26-70-20-84H20Q26-70 30 0Z',l)+P('M8-84H20Q26-70 30 0H12Z','#0001'):R(-15,-52,13,50,o.k,3)+R(2,-52,13,50,o.k,3)+R(-19,-6,18,8,'#2b2b2b',4)+R(1,-6,18,8,'#2b2b2b',4);
 const badan=P('M-21-46Q-23-88-14-93H14Q23-88 21-46Z',l)+P('M7-93H14Q23-88 21-46H10Z','#0001')+(o.d?P('M-3-92h6l2 30-5 7-5-7z','#d9472b'):'')+(o.s?P('M-23-54h46v18h-46z','#1f5c30'):'');
 const tg=(d)=>G(d,'#00000014',13)+G(d,l,11);
@@ -15,7 +15,7 @@ const blk=a==='belakang',muka=blk?C(0,-118,22,K):C(0,-118,22,K)+P('M9-138A22 22 
 const rambut=blk?C(0,-120,22.5,'#2a1c14'):P('M-22-120Q-24-142 0-142 24-142 22-120 16-131 0-131-16-131-22-120Z','#2a1c14');
 const kepala={rambut,songkok:rambut+P('M-20-127L-17-148Q0-153 17-148L20-127Q0-133-20-127Z','#1c1c22'),kopiah:rambut+P('M-20-127Q-20-148 0-148 20-148 20-127 0-133-20-127Z','#fff')+G('M-19-129Q0-135 19-129','#d8d8d8',2),serban:P('M-23-124Q-28-148 0-150 28-148 23-124 0-136-23-124Z','#fff')+G('M-20-130Q4-146 20-134','#d5d5cf',2.500),
 tudung:P('M0-145Q-29-144-26-112-26-92-30-76 0-64 30-76 26-92 26-112 29-144 0-145ZM0-136Q17-136 17-117 16-99 0-98-16-99-17-117-17-136 0-136Z',o.h,'fill-rule="evenodd"')+G('M-20-84Q0-74 20-84','#0002',2)}[o.t];
-return `<g transform="translate(${x} 324) scale(${z})"><ellipse cy="2" rx="30" ry="6" fill="#0002"/><g class="gerak" style="animation-delay:${-i*.7}s">${kaki}${o.j?'':badan}${kiri}${kanan}${muka}${kepala}</g></g>`};
+return `<g transform="translate(${x} ${324+dy}) scale(${z})"><ellipse cy="2" rx="30" ry="6" fill="#0002"/><g class="gerak" style="animation-delay:${-i*.7}s">${kaki}${o.j?'':badan}${kiri}${kanan}${muka}${kepala}</g></g>`};
 
 const pokok=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${R(-6,-46,12,46,'#7a5638',3)+C(-20,-62,24,'#3f8f4f')+C(20,-62,24,'#2f7a40')+C(0,-84,28,'#4ca35d')+C(-8,-92,10,'#6dbb78')}</g>`,awan=(x,y,s=1)=>`<g class="awan" transform="translate(${x} ${y}) scale(${s})">${C(0,0,16,'#fff')+C(20,-8,21,'#fff')+C(44,0,16,'#fff')+R(0,-2,44,18,'#fff',9)}</g>`;
 const langit=(a,b)=>`<defs><linearGradient id="lg" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="640" height="360" fill="url(#lg)"/>`;

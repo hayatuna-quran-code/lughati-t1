@@ -18,7 +18,11 @@ const segerak=async()=>{if(!API||sibuk||!S.murid?.id||!S.tunggu.length)return;si
 const status=()=>!API?'Mod pratonton: markah disimpan dalam peranti ini sahaja.':S.tunggu.length?`${S.tunggu.length} markah menunggu untuk dihantar kepada guru.`:'Semua markah sudah dihantar kepada guru.';
 addEventListener('online',segerak);
 let bunyi=null;const senyap=()=>{if(bunyi){bunyi.pause();bunyi=null}};
-const sebut=t=>{senyap();const f=window.SUARA?.[t];if(f){bunyi=new Audio(`audio/${f}.mp3`);bunyi.play().catch(()=>{});return bunyi}try{const s=speechSynthesis,v=s.getVoices(),a=v.find(x=>/^ar/i.test(x.lang));if(v.length&&!a){const e=$('#suara');if(e)e.hidden=false;return}const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(a)u.voice=a;u.rate=.8;s.cancel();s.speak(u)}catch{}};
+// Narasi setiap unit dimuat sekali sebagai satu fail (suara/u1.json hingga u10.json).
+const N={},muat={};const ambil=n=>muat[n]??=fetch(`suara/u${n}.json`).then(r=>r.json()).then(j=>Object.assign(N,j)).catch(()=>{delete muat[n]});
+const milik=t=>U.find(u=>[...u.k,...u.a,...u.c].some(x=>x[0]===t)||u.v.some(x=>x[3]===t)||u.d[0]===t||u.d[2].includes(t))?.i;
+const sebut=t=>{senyap();const n=milik(t),src=()=>'data:audio/mpeg;base64,'+N[t];if(N[t]){bunyi=new Audio(src());bunyi.play().catch(()=>{});return bunyi}
+if(n&&!S.kosa.some(k=>k[1]===t)){const a=bunyi=new Audio();ambil(n).then(()=>{if(N[t]){a.src=src();if(bunyi===a)a.play().catch(()=>{})}else a.onerror?.()});return a}try{const s=speechSynthesis,v=s.getVoices(),a=v.find(x=>/^ar/i.test(x.lang));if(v.length&&!a){const e=$('#suara');if(e)e.hidden=false;return}const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(a)u.voice=a;u.rate=.8;s.cancel();s.speak(u)}catch{}};
 try{speechSynthesis.getVoices()}catch{}
 let pasang=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pasang=e;const b=$('#pasang');if(b)b.hidden=false});
 
@@ -43,7 +47,7 @@ rangka('belajar',`<h1>Ahlan, ${esc(S.murid.nama.split(' ')[0])}</h1><p class="su
 <h2>Semua unit</h2><div class="units">${U.map(u=>{const p=S.terbaik[u.i];return `<button class="unit" data-u="${u.i}"><span class="ring" style="--p:${p||0}">${u.i}</span><span>${ar(u.t)}<small>${esc(u.m)}</small></span><b class="${p>=70?'ok':''}">${p===undefined?'Belum':p+'%'}</b></button>`}).join('')}</div>`);
 $('main').onclick=e=>{const b=e.target.closest('[data-u]');if(b)unit(+b.dataset.u)}};
 
-const unit=(n,tab='c')=>{const u=U[n-1];rangka('belajar',`<button class="back" id="b">Kembali ke semua unit</button><div class="title" lang="ar">${esc(u.t)}</div><h1>Unit ${n}: ${esc(u.m)}</h1>
+const unit=(n,tab='c')=>{const u=U[n-1];ambil(n);rangka('belajar',`<button class="back" id="b">Kembali ke semua unit</button><div class="title" lang="ar">${esc(u.t)}</div><h1>Unit ${n}: ${esc(u.m)}</h1>
 <div class="tabs" role="tablist">${[['c','Cerita'],['q','Kuiz'],['k','Kalimah'],['n','Nahu'],['s','Kalam']].map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${t[0]===tab}">${n>5&&t[0]==='n'?(n>8?'Balaghah':'Saraf'):t[1]}</button>`).join('')}</div><div id="isi"></div>`);
 klik('#b',utama);$('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)unit(n,b.dataset.t)};
 const isi=$('#isi');
@@ -118,7 +122,7 @@ const tamat=()=>{const p=sc*10;S.terbaik[n]=Math.max(S.terbaik[n]||0,p);if(API)S
 rangka('belajar',`<div class="quiz"><p class="sub">Unit ${n}: ${esc(u.m)}</p><div class="score">${p}%</div><h1>${p>=90?'Mumtaz!':p>=70?'Jayyid jiddan!':'Teruskan usaha'}</h1><p style="margin:8px 0">${sc} daripada 10 jawapan betul. ${p>=70?'Unit ini sudah dikuasai.':'Capai 70% untuk menguasai unit ini.'}</p>${salah.length?`<h3 style="margin-top:18px">Ulang kaji semula</h3>${[...new Set(salah)].map(w=>`<div class="word"><span>${esc(u.k.find(k=>k[0]===w)?.[1]||'Soalan tatabahasa')}</span>${isAr(w)?ar(w):`<b>${esc(w)}</b>`}</div>`).join('')}`:''}<p id="status" class="sub" style="margin:16px 0">${status()}</p><div class="row"><button class="btn" id="kl">Main Kembara Kalam</button><button class="btn alt" id="l">Cuba lagi</button><button class="btn alt" id="t">Semua unit</button></div></div>`);
 klik('#kl',()=>unit(n,'s'));klik('#l',()=>kuiz(n));klik('#t',utama);segerak()};soal()};
 
-const ulang=()=>{const semua=U.flatMap(u=>u.k),L=semua.filter(w=>S.lemah[w[0]]),mula=U.filter(u=>S.terbaik[u.i]!==undefined),D=shuf(L.length?L:(mula.length?mula:[U[0]]).flatMap(u=>u.k)).slice(0,12);let i=0,buka=false,tahu=0;
+const ulang=()=>{const semua=U.flatMap(u=>u.k),L=semua.filter(w=>S.lemah[w[0]]),mula=U.filter(u=>S.terbaik[u.i]!==undefined),D=shuf(L.length?L:(mula.length?mula:[U[0]]).flatMap(u=>u.k)).slice(0,12);new Set(D.map(w=>milik(w[0]))).forEach(n=>n&&ambil(n));let i=0,buka=false,tahu=0;
 const kad=()=>{if(i>=D.length){rangka('ulang',`<div class="quiz"><div class="score">${tahu}/${D.length}</div><h1>Set selesai</h1><p style="margin:8px 0 20px">Perkataan yang belum diingat akan muncul semula dalam set seterusnya.</p><button class="btn" id="l">Set baharu</button></div>`);return klik('#l',ulang)}
 const w=D[i];rangka('ulang',`<div class="quiz"><h1>Ulang kaji</h1><p class="sub">${L.length?'Perkataan yang pernah anda silap.':'Kad imbas daripada unit yang anda pelajari.'} Kad ${i+1} daripada ${D.length}.</p><button class="flash" id="k"><span>${ar(w[0])}<p>${buka?`<b>${esc(w[1])}</b>`:'<span class="sub">Tekan untuk melihat maksud</span>'}</p></span></button>${buka?'<div class="two"><button class="btn alt" id="x">Belum ingat</button><button class="btn" id="y">Sudah ingat</button></div>':'<button class="btn alt" id="d">Dengar sebutan</button>'}</div>`);
 klik('#k',()=>{if(!buka){buka=true;kad()}else sebut(w[0])});klik('#d',()=>sebut(w[0]));

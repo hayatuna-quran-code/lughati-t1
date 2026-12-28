@@ -8,5 +8,5 @@ Aplikasi Bahasa Arab Tingkatan 1, Maahad Sains Tok Guru.
 
 Tajuk unit merujuk buku teks Al-Lughah Al-Arabiah Al-Muasirah Tingkatan 1 (2027). Fon: Plus Jakarta Sans dan Noto Naskh Arabic (OFL).
 
-Cerita: `cerita.js` (teks dan soalan), `adegan.js` (lukisan SVG), `suara.js` dan `audio/` (narasi). Narasi ialah suara sintetik Piper `ar_JO-kareem-medium`. Tukar mana-mana fail MP3 dengan rakaman guru menggunakan nama yang sama.
+Cerita: `cerita.js` (teks dan soalan), `adegan.js` (lukisan SVG), `suara/` (narasi MP3 dalam bentuk base64, satu fail setiap unit). Narasi ialah suara sintetik Piper `ar_JO-kareem-medium`.
 Permainan Kembara Kalam menggunakan pengecaman suara pelayar (ar-SA); tiada audio murid disimpan oleh aplikasi ini.

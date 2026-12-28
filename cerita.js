@@ -39,7 +39,7 @@ f:[['Mengapakah Salim lewat ke sekolah?','dia tidur lewat',['dia sakit','hujan l
 d:['مَتَى تَسْتَيْقِظُ؟','Bilakah kamu bangun tidur?',['أَسْتَيْقِظُ فِي السَّاعَةِ الْخَامِسَةِ','أَسْتَيْقِظُ فِي السَّاعَةِ السَّادِسَةِ']]},
 {v:[['rumah',[['L',320,'atas',1.25]],[['bunyi',470,120]],'سَمِعَ أَحْمَدُ الْأَذَانَ.','Ahmad mendengar azan.'],
 ['masjid',[['bapa',230],['L',330]],[],'ذَهَبَ أَحْمَدُ إِلَى الْمَسْجِدِ مَعَ أَبِيهِ.','Ahmad pergi ke masjid bersama bapanya.'],
-['mihrab',[['imam',320,'belakang'],['bapa',130,'belakang'],['L',225,'belakang'],['L2',415,'belakang'],['datuk',510,'belakang']],[],'صَلَّى مَعَ الْجَمَاعَةِ خَلْفَ الْإِمَامِ.','Dia bersolat berjemaah di belakang imam.'],
+['mihrab',[['imam',320,'belakang',.92,-30],['bapa',130,'belakang'],['L',225,'belakang'],['L2',415,'belakang'],['datuk',510,'belakang']],[],'صَلَّى مَعَ الْجَمَاعَةِ خَلْفَ الْإِمَامِ.','Dia bersolat berjemaah di belakang imam.'],
 ['mihrab',[['L',190,'depan'],['L2',430,'atas']],[['penyapu',262,322]],'بَعْدَ الصَّلَاةِ، نَظَّفَ أَحْمَدُ الْمَسْجِدَ مَعَ أَصْدِقَائِهِ.','Selepas solat, Ahmad membersihkan masjid bersama kawan-kawannya.'],
 ['mihrab',[['imam',180,'atas'],['L',370],['L2',480]],[['bintang',425,95]],'قَالَ الْإِمَامُ: أَنْتُمْ أَبْطَالُ الْمَسْجِدِ!','Imam berkata: Kamu semua wira masjid!']],
 f:[['Apakah yang didengar oleh Ahmad?','azan',['loceng','lagu','berita']],['Dengan siapakah Ahmad pergi ke masjid?','bapanya',['gurunya','datuknya','abangnya']],['Apakah yang dilakukan oleh Ahmad selepas solat?','membersihkan masjid',['terus pulang','bermain bola','tidur']],['Siapakah yang memuji mereka?','imam',['bilal','guru','ibu']]],
